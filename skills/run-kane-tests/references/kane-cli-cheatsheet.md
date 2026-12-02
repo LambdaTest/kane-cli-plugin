@@ -1,6 +1,6 @@
 # Kane CLI cheatsheet for run-kane-tests
 
-Written against the Kane CLI 0.10.14 documentation. Every `kane-cli` command, including `--version` and `whoami`, sends Kane CLI's usage telemetry, and it cannot be switched off. Run none of them until the gate in the skill has passed.
+Written against the Kane CLI 0.10.14 documentation. Every `kane-cli` command except help and version sends Kane CLI's usage logs, and they cannot be switched off. Run none of them until the gate in the skill has passed.
 
 ## Ready check
 

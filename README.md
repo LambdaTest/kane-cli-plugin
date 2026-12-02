@@ -19,13 +19,21 @@ All five skills act only when you ask about tests. The plugin ships no hooks and
 | When | What is sent | Where |
 | --- | --- | --- |
 | Scaffolding, writing tests, triage, PR section, runs with your own runner | Nothing. Files are read and written on your machine. | Nowhere |
-| Signing in with `kane-cli login --oauth` | You sign in on the TestMu AI page in your own browser. Kane CLI stores the tokens on your machine. | `auth.lambdatest.com`, `accounts.lambdatest.com` [CONFIRM] |
-| A cloud run | The text of each check, the pages the browser visits, and screenshots of them | `kaneai-api.lambdatest.com`, `api.lambdatest.com` [CONFIRM] |
-| A cloud run | The run's steps and results, saved to your TestMu AI account as a Test Manager test case. Kane CLI has no option to skip this. | TestMu AI Test Manager (`test-manager-api.lambdatest.com`) [CONFIRM] |
-| A cloud run | Browser console and network logs. These can include tokens or other secrets your app puts in requests. | Sealed into an evidence pack on your machine, and uploaded with the test case to TestMu AI Test Manager. Opening a pack with `kane-cli evidence serve` loads the viewer page from `evidence.lambdatest.com` in your browser. The pack itself is read from your machine and is not uploaded to the viewer. |
-| A cloud run | Your TestMu AI account name and email, recorded in the evidence pack | TestMu AI Test Manager, with the pack |
-| Any Kane CLI command | Kane CLI's own usage telemetry, used for agent health monitoring: command start and end events, error codes, and a machine id before you sign in. It is always on and cannot be switched off. | `v16-sumo.lambdatest.com` [CONFIRM: host and full field list] |
-| Starting Kane CLI | A version check, once every 24 hours | The public npm registry |
+| Signing in with `kane-cli login --oauth` | You sign in on the TestMu AI page in your own browser. Kane CLI stores the tokens on your machine. | `accounts.lambdatest.com` (sign-in page), `auth.lambdatest.com` (sign-in and account API) |
+| A cloud run | The text of each check, the pages the browser visits, and screenshots of them | `kaneai-api.lambdatest.com` (the Kane agent), `api.lambdatest.com` (media upload and share links) |
+| A cloud run | The run's steps and results, saved to your TestMu AI account as a Test Manager test case. Kane CLI has no option to skip this. | `test-manager-api.lambdatest.com` |
+| A cloud run | Browser console and network logs, sealed into an evidence pack with your TestMu AI account name and email. These logs can include tokens or other secrets your app puts in requests. | Sealed on your machine, then uploaded with the test case to TestMu AI storage on Azure (`*.blob.core.windows.net`), through an upload link TestMu AI issues |
+| A cloud run | Runner and agent telemetry for the run | `v16-sumo.lambdatest.com` |
+| After a completed run | One session-completed analytics event | `test-backend.lambdatest.com` |
+| Any Kane CLI command except help and version | Kane CLI's usage logs: command start and end events and error codes. Before you sign in they are anonymous and carry a machine id. They are always on and cannot be switched off. | `dd-proxy.lambdatest.com` |
+| Starting Kane CLI | A version check, once every 24 hours, and the changelog | `registry.npmjs.org`, `api.github.com` |
+| Opening an evidence pack | The viewer page loads in your browser. The pack is read from your machine and is not uploaded to the viewer. | `evidence.lambdatest.com` |
+
+During a run the browser also loads your own app, at the Start URL in the intent file.
+
+The Kane agent runs on TestMu AI's servers, which use third-party AI model providers to plan and check each step. That processing is covered by the TestMu AI privacy policy.
+
+This plugin only starts desktop browser runs on your machine. Kane CLI can contact more hosts for mobile devices, remote browsers and HyperExecute, and the plugin uses none of those.
 
 The plugin itself has no telemetry and makes no network calls. It is Markdown read by Claude. Kane CLI does have telemetry, as the table says, so the plugin runs no Kane CLI command at all until you have turned cloud runs on.
 
