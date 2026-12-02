@@ -1,0 +1,18 @@
+{
+  "name": "kane-cli-plugin",
+  "owner": {
+    "name": "TestMu AI",
+    "email": "aiplugins@testmuai.com"
+  },
+  "metadata": {
+    "description": "Kane CLI Agent Tests, a testing plugin for Claude from TestMu AI"
+  },
+  "plugins": [
+    {
+      "name": "kane-cli-testmu",
+      "source": "./",
+      "description": "Five testing skills for your coding agent: acceptance criteria and tests written locally, then optional real-browser runs with Kane CLI once you allow cloud runs.",
+      "category": "testing"
+    }
+  ]
+}
