@@ -1,6 +1,6 @@
 # Kane CLI Agent Tests
 
-A plugin for Claude that sets up agent tests for your app and, if you choose, runs them in a real browser with [Kane CLI](https://github.com/LambdaTest/kane-cli) from TestMu AI (formerly LambdaTest). It packages the kane-testing-skills pack as one plugin.
+Testing skills for your coding agent. This plugin for Claude plans, writes, runs and triages end-to-end tests for your app, then reports what was tested and what was not. All of that works on your machine with no account. If you choose, Claude can also run the checks in a real browser with [Kane CLI](https://github.com/LambdaTest/kane-cli) from TestMu AI (formerly LambdaTest). It packages the kane-testing-skills pack as one plugin.
 
 Say "set up agent tests for this app". Claude reads the repo, proposes test intents with acceptance criteria, and writes the ones you approve to `tests/kane/`. That part is fully local and needs no account.
 

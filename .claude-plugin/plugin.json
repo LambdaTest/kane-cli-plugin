@@ -2,7 +2,7 @@
   "name": "kane-cli-testmu",
   "displayName": "Kane CLI Agent Tests",
   "version": "0.1.0",
-  "description": "Five testing skills for your coding agent: acceptance criteria and tests written locally with no account, then optional real-browser runs with Kane CLI once you allow them.",
+  "description": "Testing skills for your coding agent. Claude reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them.",
   "author": {
     "name": "TestMu AI",
     "email": "aiplugins@testmuai.com",
