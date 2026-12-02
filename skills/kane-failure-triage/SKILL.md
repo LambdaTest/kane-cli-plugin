@@ -17,11 +17,13 @@ The fastest way to lose trust in a test suite is to "fix" a failing test by weak
 
 ## Before you rerun anything
 
+Cloud runs setting for this plugin: `${user_config.cloud_runs}`
+
 Reruns are how this skill tells a flaky test from a broken one, so it matters how they run.
 
 - **Framework tests** (Playwright, Cypress and the like): rerun them with the repo's own runner. That stays on the user's machine.
 - **Kane CLI tests**: a rerun is a cloud run. It sends data to TestMu AI, sends Kane CLI's telemetry, and uses credits. Never run a `kane-cli` command from this skill. Hand every Kane CLI rerun to `run-kane-tests`, which checks the "Allow cloud runs" setting, the project's local-only choice and the sign-in first.
-- If that gate is closed, do not rerun Kane CLI tests at all. Work from the evidence already on disk, say that reruns were skipped because cloud runs are off, and mark the rerun lines in your report as "Not run".
+- If the setting line above is anything other than `true`, including empty, cloud runs are off. When the user asked for a Kane CLI rerun, say so at the top of your reply, before any other blocker such as a missing file: the reruns were skipped because cloud runs are off, and the user can turn on "Allow cloud runs" in this plugin's settings and ask `run-kane-tests` to run them. Do not rerun Kane CLI tests at all. Work from the evidence already on disk, or ask for last night's evidence, and mark the rerun lines in your report as "Not run".
 
 ## Step 1: gather evidence, not opinions
 

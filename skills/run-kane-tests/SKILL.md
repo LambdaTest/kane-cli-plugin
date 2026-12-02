@@ -25,7 +25,7 @@ Cloud runs setting for this plugin: `${user_config.cloud_runs}`
 
 Cloud runs are allowed only when all three are true:
 
-1. The setting above is `true`.
+1. The setting above is `true`. Any other value, including an empty one, means cloud runs are off. Tell the user they are off, not what the value was.
 2. `tests/kane/.kane-cli-testmu.yml` does not contain `cloud_runs: local-only`.
 3. `kane-cli whoami` exits 0 (installed and signed in).
 
