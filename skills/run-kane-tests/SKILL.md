@@ -48,7 +48,9 @@ Show this list word for word:
 > - browser console and network logs for the run, which can include tokens or other secrets your app puts in requests
 > - your TestMu AI account name and email
 >
-> - Kane CLI's own usage logs and run telemetry: command start and end events, error codes, and a machine id before you sign in. They are always on and cannot be switched off.
+> - Kane CLI's usage logs on every command except help and version: command start and end events and error codes. Before you sign in they are anonymous and carry a machine id.
+> - Runner and agent telemetry during the run, and one analytics event when it completes.
+> - None of the logs or telemetry above can be switched off.
 > - TestMu AI's servers use third-party AI model providers to plan and check each step of the run.
 >
 > The full table, with destinations, is in this plugin's README.

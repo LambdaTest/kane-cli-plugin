@@ -26,7 +26,7 @@ All five skills act only when you ask about tests. The plugin ships no hooks and
 | A cloud run | Runner and agent telemetry for the run | `v16-sumo.lambdatest.com` |
 | After a completed run | One session-completed analytics event | `test-backend.lambdatest.com` |
 | Any Kane CLI command except help and version | Kane CLI's usage logs: command start and end events and error codes. Before you sign in they are anonymous and carry a machine id. They are always on and cannot be switched off. | `dd-proxy.lambdatest.com` |
-| Starting Kane CLI | A version check, once every 24 hours, and the changelog | `registry.npmjs.org`, `api.github.com` |
+| Starting Kane CLI | A version check, at most once every 24 hours, and the changelog. This is separate from the usage logs and can run on any Kane CLI start, help and version included. | `registry.npmjs.org`, `api.github.com` |
 | Opening an evidence pack | The viewer page loads in your browser. The pack is read from your machine and is not uploaded to the viewer. | `evidence.lambdatest.com` |
 
 During a run the browser also loads your own app, at the Start URL in the intent file.
