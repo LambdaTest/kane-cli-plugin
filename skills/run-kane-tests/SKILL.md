@@ -25,11 +25,11 @@ Cloud runs setting for this plugin: `${user_config.cloud_runs}`
 
 Cloud runs are allowed only when all three are true:
 
-1. The setting above is `true`.
+1. The setting above is `true`. Any other value, including an empty one, means cloud runs are off. Tell the user they are off, not what the value was.
 2. `tests/kane/.kane-cli-testmu.yml` does not contain `cloud_runs: local-only`.
 3. `kane-cli whoami` exits 0 (installed and signed in).
 
-Check them in this order and stop at the first one that fails. Every `kane-cli` command, even `--version` and `whoami`, sends Kane CLI's usage telemetry, which cannot be switched off. So do not run any `kane-cli` command while point 1 or point 2 fails. To see whether Kane CLI is installed without running it, use `command -v kane-cli`.
+Check them in this order and stop at the first one that fails. Every `kane-cli` command except help and version sends Kane CLI's usage logs, and `whoami` is one of them. They cannot be switched off. So do not run any `kane-cli` command while point 1 or point 2 fails. To see whether Kane CLI is installed without running it, use `command -v kane-cli`.
 
 If the file in point 2 says local only, stop: remind the user they chose local only for this project and that their tests stay as files. Do not ask again in this project unless the user asks to change it.
 
@@ -48,7 +48,10 @@ Show this list word for word:
 > - browser console and network logs for the run, which can include tokens or other secrets your app puts in requests
 > - your TestMu AI account name and email
 >
-> - Kane CLI's own usage telemetry on every command: command start and end events, error codes, and a machine id before you sign in. It is always on and cannot be switched off.
+> - Kane CLI's usage logs on every command except help and version: command start and end events and error codes. Before you sign in they are anonymous and carry a machine id.
+> - Runner and agent telemetry during the run, and one analytics event when it completes.
+> - None of the logs or telemetry above can be switched off.
+> - TestMu AI's servers use third-party AI model providers to plan and check each step of the run.
 >
 > The full table, with destinations, is in this plugin's README.
 

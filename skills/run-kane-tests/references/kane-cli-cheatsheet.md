@@ -1,13 +1,13 @@
 # Kane CLI cheatsheet for run-kane-tests
 
-Checked against Kane CLI 0.10.14. Every `kane-cli` command, including `--version` and `whoami`, sends Kane CLI's usage telemetry, and it cannot be switched off. Run none of them until the gate in the skill has passed.
+Written against the Kane CLI 0.10.14 documentation. Every `kane-cli` command except help and version sends Kane CLI's usage logs, and they cannot be switched off. Run none of them until the gate in the skill has passed.
 
 ## Ready check
 
 | Command | Meaning |
 | --- | --- |
 | `command -v kane-cli` | Is Kane CLI installed |
-| `kane-cli --version` | Version; this plugin was tested with 0.10.14 |
+| `kane-cli --version` | Version; this plugin was written against the 0.10.14 documentation |
 | `kane-cli whoami` | Exit 0 signed in. Exit 1 not signed in. Exit 3 could not verify the sign-in. |
 
 Sign-in is `kane-cli login --oauth`, approved by the user in their browser. This plugin uses no other sign-in method.

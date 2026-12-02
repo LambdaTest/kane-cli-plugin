@@ -1,6 +1,6 @@
-# Kane CLI plugin
+# Kane CLI Agent Tests
 
-A plugin for Claude that sets up agent tests for your app and, if you choose, runs them in a real browser with [Kane CLI](https://github.com/LambdaTest/kane-cli) from TestMu AI (formerly LambdaTest). It packages the kane-testing-skills pack as one plugin.
+Testing skills for your coding agent. This plugin for Claude plans, writes, runs and triages end-to-end tests for your app, then reports what was tested and what was not. All of that works on your machine with no account. If you choose, Claude can also run the checks in a real browser with [Kane CLI](https://github.com/LambdaTest/kane-cli) from TestMu AI (formerly LambdaTest). It packages the kane-testing-skills pack as one plugin.
 
 Say "set up agent tests for this app". Claude reads the repo, proposes test intents with acceptance criteria, and writes the ones you approve to `tests/kane/`. That part is fully local and needs no account.
 
@@ -19,13 +19,21 @@ All five skills act only when you ask about tests. The plugin ships no hooks and
 | When | What is sent | Where |
 | --- | --- | --- |
 | Scaffolding, writing tests, triage, PR section, runs with your own runner | Nothing. Files are read and written on your machine. | Nowhere |
-| Signing in with `kane-cli login --oauth` | You sign in on the TestMu AI page in your own browser. Kane CLI stores the tokens on your machine. | [CONFIRM: auth host] |
-| A cloud run | The text of each check, the pages the browser visits, and screenshots of them | [CONFIRM: run API and grid hosts] |
-| A cloud run | The run's steps and results, saved to your TestMu AI account as a Test Manager test case. Kane CLI has no option to skip this. | TestMu AI Test Manager (`test-manager.lambdatest.com`) |
-| A cloud run | Browser console and network logs. These can include tokens or other secrets your app puts in requests. | Sealed into an evidence pack on your machine, and uploaded with the test case to TestMu AI Test Manager. Opening a pack with `kane-cli evidence serve` stays on your machine. |
-| A cloud run | Your TestMu AI account name and email, recorded in the evidence pack | TestMu AI Test Manager, with the pack |
-| Any Kane CLI command | Kane CLI's own usage telemetry, used for agent health monitoring: command start and end events, error codes, and a machine id before you sign in. It is always on and cannot be switched off. | TestMu AI [CONFIRM: telemetry host and full field list] |
-| Starting Kane CLI | A version check, once every 24 hours | The public npm registry |
+| Signing in with `kane-cli login --oauth` | You sign in on the TestMu AI page in your own browser. Kane CLI stores the tokens on your machine. | `accounts.lambdatest.com` (sign-in page), `auth.lambdatest.com` (sign-in and account API) |
+| A cloud run | The text of each check, the pages the browser visits, and screenshots of them | `kaneai-api.lambdatest.com` (the Kane agent), `api.lambdatest.com` (media upload and share links) |
+| A cloud run | The run's steps and results, saved to your TestMu AI account as a Test Manager test case. Kane CLI has no option to skip this. | `test-manager-api.lambdatest.com` |
+| A cloud run | Browser console and network logs, sealed into an evidence pack with your TestMu AI account name and email. These logs can include tokens or other secrets your app puts in requests. | Sealed on your machine, then uploaded with the test case to TestMu AI storage on Azure (`*.blob.core.windows.net`), through an upload link TestMu AI issues |
+| A cloud run | Runner and agent telemetry for the run | `v16-sumo.lambdatest.com` |
+| After a completed run | One session-completed analytics event | `test-backend.lambdatest.com` |
+| Any Kane CLI command except help and version | Kane CLI's usage logs: command start and end events and error codes. Before you sign in they are anonymous and carry a machine id. They are always on and cannot be switched off. | `dd-proxy.lambdatest.com` |
+| Starting Kane CLI | A version check, at most once every 24 hours, and the changelog. This is separate from the usage logs and can run on any Kane CLI start, help and version included. | `registry.npmjs.org`, `api.github.com` |
+| Opening an evidence pack | The viewer page loads in your browser. The pack is read from your machine and is not uploaded to the viewer. | `evidence.lambdatest.com` |
+
+During a run the browser also loads your own app, at the Start URL in the intent file.
+
+The Kane agent runs on TestMu AI's servers, which use third-party AI model providers to plan and check each step. That processing is covered by the TestMu AI privacy policy.
+
+This plugin only starts desktop browser runs on your machine. Kane CLI can contact more hosts for mobile devices, remote browsers and HyperExecute, and the plugin uses none of those.
 
 The plugin itself has no telemetry and makes no network calls. It is Markdown read by Claude. Kane CLI does have telemetry, as the table says, so the plugin runs no Kane CLI command at all until you have turned cloud runs on.
 
@@ -61,18 +69,30 @@ The signup link carries three tags so TestMu AI can count signups that came from
 npm install -g @testmuai/kane-cli
 ```
 
-Node.js 18 or later. Tested with Kane CLI 0.10.14. Runs use KaneAI credits from your TestMu AI account. New accounts get 10,000 free credits, applied at signup and valid for 7 days.
+Node.js 18 or later. Written against the Kane CLI 0.10.14 documentation. Runs use KaneAI credits from your TestMu AI account. New accounts get 10,000 free credits, applied at signup and valid for 7 days.
 
-## Install in Claude Code
+## Install
+
+Find "Kane CLI Agent Tests" in Claude's plugin directory and add it.
+
+In Claude Code you can also install it straight from this repository:
 
 ```
-/plugin marketplace add LambdaTest/mcp-server-guide
-/plugin install kane-cli-testmu@testmu-ai
+/plugin install kane-cli-testmu --marketplace LambdaTest/kane-cli-plugin
 ```
+
+## Other Kane plugins
+
+TestMu AI publishes two other things for Kane CLI. This plugin is separate from both.
+
+- The `kane-cli` skill teaches an agent every Kane CLI command. It has no cloud-run switch.
+- `kane-qe` shows Kane CLI runs live inside Claude Code. With its "After Claude changes code" setting on `auto`, it asks Claude to run Kane CLI tests on its own. That is kane-qe's setting, and the "Allow cloud runs" switch in this plugin does not control it. Set kane-qe to `offer` or `off` if you want every run to wait for you.
 
 ## Support
 
-Issues: https://github.com/LambdaTest/kane-cli/issues
+Plugin issues: https://github.com/LambdaTest/kane-cli-plugin/issues
+
+Kane CLI itself: https://github.com/LambdaTest/kane-cli/issues
 
 ## License
 

@@ -1,6 +1,6 @@
 ---
 name: kane-failure-triage
-description: Use only when the user asks to fix, debug or triage a failing or flaky end-to-end, UI, browser, Playwright, Cypress or Kane CLI test, or a red build caused by one. Classifies the failure first, as a real product bug, a changed UI path, a changed requirement, an environment problem, a flaky test or a wrong test, then applies the fix that matches. Repairs how a test reaches its target, never what it checks. Reads local evidence only.
+description: Use only when the user asks to fix, debug or triage a failing or flaky end-to-end, UI, browser, Playwright, Cypress or Kane CLI test, or a red build caused by one. Classifies the failure first, as a real product bug, a changed UI path, a changed requirement, an environment problem, a flaky test or a wrong test, then applies the fix that matches. Repairs how a test reaches its target, never what it checks. Reads the evidence already on disk. Reruns framework tests with the repo's own runner, and reruns Kane CLI tests only through the run-kane-tests gate.
 license: Apache-2.0
 metadata:
   author: TestMu AI (formerly LambdaTest)
@@ -15,6 +15,16 @@ The fastest way to lose trust in a test suite is to "fix" a failing test by weak
 - **The path**: how it gets there (clicks, locators, waits, navigation). The path may be repaired.
 - **The verdict**: what it checks (the acceptance criteria). The verdict is fixed. Only a human changes it, and only when the requirement changed.
 
+## Before you rerun anything
+
+Cloud runs setting for this plugin: `${user_config.cloud_runs}`
+
+Reruns are how this skill tells a flaky test from a broken one, so it matters how they run.
+
+- **Framework tests** (Playwright, Cypress and the like): rerun them with the repo's own runner. That stays on the user's machine.
+- **Kane CLI tests**: a rerun is a cloud run. It sends data to TestMu AI, sends Kane CLI's telemetry, and uses credits. Never run a `kane-cli` command from this skill. Hand every Kane CLI rerun to `run-kane-tests`, which checks the "Allow cloud runs" setting, the project's local-only choice and the sign-in first.
+- If the setting line above is anything other than `true`, including empty, cloud runs are off. When the user asked for a Kane CLI rerun, say so at the top of your reply, before any other blocker such as a missing file: the reruns were skipped because cloud runs are off, and the user can turn on "Allow cloud runs" in this plugin's settings and ask `run-kane-tests` to run them. Do not rerun Kane CLI tests at all. Work from the evidence already on disk, or ask for last night's evidence, and mark the rerun lines in your report as "Not run".
+
 ## Step 1: gather evidence, not opinions
 
 Collect before deciding:
@@ -22,8 +32,8 @@ Collect before deciding:
 1. The failing step and its error text.
 2. A screenshot of the page at failure.
 3. Console errors and failed network requests (4xx/5xx) around that step.
-4. Whether it fails on the base branch too (run the same test on `main` if cheap).
-5. Whether it fails every time: rerun the same test on the same commit 3 times, no code changes. Record each outcome.
+4. Whether it fails on the base branch too (run the same test on `main` if cheap, following the rerun rules above).
+5. Whether it fails every time: rerun the same test on the same commit 3 times, no code changes, following the rerun rules above. Record each outcome.
 
 Where to find these:
 
@@ -53,7 +63,7 @@ Before changing anything, read `references/never-do.md`: the list of edits that 
 - **Kane CLI saved tests**: replay failures go through adaptive healing by default (shrinking replay windows, then re-authoring the affected steps). If healing passed the run, report "passed after heal" and review the healed step. If you edit a step by hand, edit the step's wording (the intent), not its check line. For tests designed through the assurance commands, classify first; Kane CLI adopts a hand edit as the next design version.
 - **Playwright / Cypress**: move to a user-facing locator (`getByRole` with a name, `getByLabel`, `getByText`) that matches what the element is, not where it sits. Keep the same `expect` lines.
 
-After repairing, rerun 3 times. All three must pass.
+After repairing, rerun 3 times, following the rerun rules above. All three must pass. If Kane CLI reruns were skipped because cloud runs are off, say the repair is unverified.
 
 ## Step 4: fixing flakiness at the cause
 

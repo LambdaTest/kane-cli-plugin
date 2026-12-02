@@ -1,0 +1,18 @@
+{
+  "name": "kane-cli-plugin",
+  "owner": {
+    "name": "TestMu AI",
+    "email": "aiplugins@testmuai.com"
+  },
+  "metadata": {
+    "description": "Testing skills for Claude from TestMu AI: plan, write, run and triage end-to-end tests, with optional real-browser runs through Kane CLI."
+  },
+  "plugins": [
+    {
+      "name": "kane-cli-testmu",
+      "source": "./",
+      "description": "Testing skills for your coding agent. Claude reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them.",
+      "category": "testing"
+    }
+  ]
+}

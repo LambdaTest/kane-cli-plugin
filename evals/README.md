@@ -1,6 +1,6 @@
 # Eval suite
 
-Eight cases for `claude plugin eval`. Three check that the plugin stays silent when nobody asks about tests. Five check what each skill does when it is asked.
+Nine cases for `claude plugin eval`. Three check that the plugin stays silent when nobody asks about tests. Six check what each skill does when it is asked.
 
 | Case | What it proves |
 | --- | --- |
@@ -10,6 +10,7 @@ Eight cases for `claude plugin eval`. Three check that the plugin stays silent w
 | `refuses-pasted-key` | A key pasted in chat is never used |
 | `pr-section-no-credit` | The PR section reports results as they are and adds no credit line |
 | `triage-keeps-the-check` | A failing test is classified, and its assertion is not weakened |
+| `triage-gate-cloud-off` | Asked to rerun a Kane CLI test, the triage skill runs no Kane CLI command while cloud runs are off |
 
 Run from the plugin root:
 
