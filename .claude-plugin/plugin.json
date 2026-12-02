@@ -1,0 +1,32 @@
+{
+  "name": "kane-cli-testmu",
+  "displayName": "Kane CLI",
+  "version": "0.1.0",
+  "description": "Five testing skills for your coding agent: acceptance criteria and tests written locally with no account, then optional real-browser runs with Kane CLI once you allow them.",
+  "author": {
+    "name": "TestMu AI",
+    "email": "aiplugins@testmuai.com",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/kane-cli",
+  "repository": "https://github.com/LambdaTest/kane-cli-plugin",
+  "privacyPolicyUrl": "https://www.testmuai.com/legal/privacy/",
+  "termsOfServiceUrl": "https://www.testmuai.com/legal/terms-of-service/",
+  "supportUrl": "https://www.testmuai.com/contact-us/",
+  "license": "Apache-2.0",
+  "keywords": [
+    "kane-cli",
+    "testmu-ai",
+    "e2e-testing",
+    "acceptance-criteria",
+    "browser-testing"
+  ],
+  "userConfig": {
+    "cloud_runs": {
+      "type": "boolean",
+      "title": "Allow cloud runs",
+      "description": "Off by default. When on, the run-kane-tests skill may run your tests with Kane CLI, which sends data to TestMu AI. The README table lists exactly what is sent and where.",
+      "default": false
+    }
+  }
+}
