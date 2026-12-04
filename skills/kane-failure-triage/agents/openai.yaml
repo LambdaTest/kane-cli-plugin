@@ -1,5 +1,0 @@
-interface:
-  display_name: "Triage test failures"
-  short_description: "Tell flaky from broken without weakening checks"
-policy:
-  allow_implicit_invocation: true
