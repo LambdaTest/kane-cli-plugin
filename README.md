@@ -69,7 +69,7 @@ The signup link carries three tags so TestMu AI can count signups that came from
 npm install -g @testmuai/kane-cli
 ```
 
-Node.js 18 or later. Written against the Kane CLI 0.10.14 documentation. Runs use KaneAI credits from your TestMu AI account. New accounts get 10,000 free credits, applied at signup and valid for 7 days.
+Node.js 18 or later. Written against the Kane CLI 0.10.14 documentation. Runs use KaneAI credits from your TestMu AI account.
 
 ## Install
 

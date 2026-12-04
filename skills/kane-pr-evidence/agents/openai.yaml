@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR test evidence"
+  short_description: "Write an honest testing section for a PR"
+policy:
+  allow_implicit_invocation: true

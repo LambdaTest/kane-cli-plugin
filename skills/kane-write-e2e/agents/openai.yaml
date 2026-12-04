@@ -1,0 +1,5 @@
+interface:
+  display_name: "Write E2E tests"
+  short_description: "Write approved tests in your repo's framework"
+policy:
+  allow_implicit_invocation: true

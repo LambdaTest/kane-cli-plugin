@@ -1,0 +1,5 @@
+interface:
+  display_name: "Run agent tests"
+  short_description: "Run tests and report only what the runner shows"
+policy:
+  allow_implicit_invocation: true
