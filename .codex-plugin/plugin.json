@@ -1,0 +1,41 @@
+{
+  "name": "kane-cli-testmu",
+  "version": "0.1.0",
+  "description": "Testing skills for your coding agent: it reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default. Real-browser runs with Kane CLI are optional and stay off.",
+  "author": {
+    "name": "TestMu AI",
+    "email": "aiplugins@testmuai.com",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/kane-cli-plugin",
+  "repository": "https://github.com/LambdaTest/kane-cli-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "kane-cli",
+    "testmu-ai",
+    "e2e-testing",
+    "acceptance-criteria",
+    "browser-testing"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Kane CLI Agent Tests",
+    "shortDescription": "Plan, write, triage E2E tests",
+    "longDescription": "Testing skills from TestMu AI (formerly LambdaTest). scaffold-agent-tests reads your repo and proposes acceptance criteria and tests, writing nothing until you approve. kane-write-e2e writes the approved tests in the framework your repo already uses. run-kane-tests runs them with your repo's own runner and reports only what the runner shows. kane-failure-triage tells a flaky test from a broken one and repairs the path without weakening the check. kane-pr-evidence writes an honest testing section for a pull request. Everything runs on your machine; Kane CLI cloud runs stay off in this edition.",
+    "developerName": "TestMu AI",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://www.testmuai.com/kane-cli/",
+    "supportURL": "https://www.testmuai.com/contact-us/",
+    "privacyPolicyURL": "https://www.testmuai.com/legal/privacy/",
+    "termsOfServiceURL": "https://www.testmuai.com/legal/terms-of-service/",
+    "defaultPrompt": [
+      "Set up agent tests for this app",
+      "Write E2E tests for the approved criteria",
+      "Why is the checkout test flaky?"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

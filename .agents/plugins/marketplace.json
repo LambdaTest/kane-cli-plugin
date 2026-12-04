@@ -1,0 +1,21 @@
+{
+  "name": "kane-cli-plugin",
+  "interface": {
+    "displayName": "Kane CLI Agent Tests by TestMu AI"
+  },
+  "plugins": [
+    {
+      "name": "kane-cli-testmu",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE",
+        "products": ["CODEX"]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

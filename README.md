@@ -81,6 +81,15 @@ In Claude Code you can also install it straight from this repository:
 /plugin install kane-cli-testmu --marketplace LambdaTest/kane-cli-plugin
 ```
 
+In Codex, or the ChatGPT desktop app, install **Kane CLI Agent Tests** from the plugin directory once it is listed, or add this repository as a marketplace:
+
+```
+codex plugin marketplace add LambdaTest/kane-cli-plugin
+codex plugin add kane-cli-testmu@kane-cli-plugin
+```
+
+The skills work on files and run tests on your machine, so in ChatGPT they work only in the desktop app (the listing shows **Desktop only**). Codex has no "Allow cloud runs" setting for plugins, so in Codex the setting reads as off: scaffolding, writing, running your repo's own tests and triage all work, and Kane CLI cloud runs stay off.
+
 ## Other Kane plugins
 
 TestMu AI publishes two other things for Kane CLI. This plugin is separate from both.
