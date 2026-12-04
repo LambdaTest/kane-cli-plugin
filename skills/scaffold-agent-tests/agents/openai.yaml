@@ -1,0 +1,5 @@
+interface:
+  display_name: "Scaffold agent tests"
+  short_description: "Propose acceptance criteria and tests for this repo"
+policy:
+  allow_implicit_invocation: true
