@@ -1,6 +1,6 @@
 ---
 name: kane-write-e2e
-description: Use only when the user asks to add, write or generate end-to-end, UI or browser tests for approved acceptance criteria. Writes the tests in whatever the repo already uses: idiomatic Playwright, Cypress or another framework if one is present, or plain-English Kane CLI objectives if the repo already uses Kane tests. Local file writing only; it runs nothing. Use after scaffold-agent-tests. Not for unit tests, and never when the user has not asked for tests.
+description: "Use only when the user asks to add, write or generate end-to-end, UI or browser tests for approved acceptance criteria. Writes the tests in whatever the repo already uses: idiomatic Playwright, Cypress or another framework if one is present, or plain-English Kane CLI objectives if the repo already uses Kane tests. Local file writing only; it runs nothing. Use after scaffold-agent-tests. Not for unit tests, and never when the user has not asked for tests."
 license: Apache-2.0
 metadata:
   author: TestMu AI (formerly LambdaTest)
