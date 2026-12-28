@@ -1,6 +1,6 @@
 {
   "name": "kane-cli-testmu",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Testing skills for your coding agent: it reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default. Real-browser runs with Kane CLI are optional and stay off.",
   "author": {
     "name": "TestMu AI",
