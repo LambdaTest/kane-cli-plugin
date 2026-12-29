@@ -1,6 +1,6 @@
 {
   "name": "kane-cli-testmu",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "Testing skills for your coding agent: it reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default. Real-browser runs with Kane CLI are optional and stay off.",
   "author": {
     "name": "TestMu AI",
@@ -20,7 +20,7 @@
   "skills": "./skills/",
   "requires_local_executor": true,
   "interface": {
-    "displayName": "Kane CLI Agent Tests",
+    "displayName": "Kane CLI",
     "shortDescription": "Plan, write, triage E2E tests",
     "longDescription": "Testing skills from TestMu AI (formerly LambdaTest). scaffold-agent-tests reads your repo and proposes acceptance criteria and tests, writing nothing until you approve. kane-write-e2e writes the approved tests in the framework your repo already uses. run-kane-tests runs them with your repo's own runner and reports only what the runner shows. kane-failure-triage tells a flaky test from a broken one and repairs the path without weakening the check. kane-pr-evidence writes an honest testing section for a pull request. Everything runs on your machine; Kane CLI cloud runs stay off in this edition.",
     "developerName": "TestMu AI",
