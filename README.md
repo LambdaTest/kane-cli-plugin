@@ -1,4 +1,4 @@
-# Kane CLI Agent Tests
+# Kane CLI
 
 Testing skills for your coding agent. This plugin for Claude plans, writes, runs and triages end-to-end tests for your app, then reports what was tested and what was not. All of that works on your machine with no account. If you choose, Claude can also run the checks in a real browser with [Kane CLI](https://github.com/LambdaTest/kane-cli) from TestMu AI (formerly LambdaTest). It packages the kane-testing-skills pack as one plugin.
 
@@ -73,7 +73,7 @@ Node.js 18 or later. Written against the Kane CLI 0.10.14 documentation. Runs us
 
 ## Install
 
-Find "Kane CLI Agent Tests" in Claude's plugin directory and add it.
+Find "Kane CLI" in Claude's plugin directory and add it.
 
 In Claude Code you can also install it straight from this repository:
 
@@ -81,7 +81,7 @@ In Claude Code you can also install it straight from this repository:
 /plugin install kane-cli-testmu --marketplace LambdaTest/kane-cli-plugin
 ```
 
-In Codex, or the ChatGPT desktop app, install **Kane CLI Agent Tests** from the plugin directory once it is listed, or add this repository as a marketplace:
+In Codex, or the ChatGPT desktop app, install **Kane CLI** from the plugin directory once it is listed, or add this repository as a marketplace:
 
 ```
 codex plugin marketplace add LambdaTest/kane-cli-plugin

@@ -1,7 +1,7 @@
 {
   "name": "kane-cli-plugin",
   "interface": {
-    "displayName": "Kane CLI Agent Tests by TestMu AI"
+    "displayName": "Kane CLI by TestMu AI"
   },
   "plugins": [
     {
